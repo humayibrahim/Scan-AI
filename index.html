@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Scan AI</title>
+<meta name="claude:search" content="Scan AI is a Azerbaijani-language product page and interactive demo of a supermarket touchscreen kiosk with an AI assistant. A visitor scans a product and sees weight, calories, dates, ingredients and origin, checks allergens, compares two products and switches language. Also compares the idea with competitor apps. Similar to a food scanner app landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F6F8;--surface:#FFFFFF;--ink:#0E1B2C;--mute:#5A6B7D;--line:#D5DEE5;--acc:#0B9C84;--accbg:#D8F4EE;--warn:#B45309;--warnbg:#FDEBCB;--bad:#B42318;--badbg:#FBDDDA;--screen:#0E1B2C;--screenink:#EAF2F8;--screenline:#26384D;--scr2:#17283C;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08111C;--surface:#0F1D2D;--ink:#EAF2F8;--mute:#93A5B8;--line:#22344A;--acc:#2DD4B7;--accbg:#0F3A35;--warn:#F5B454;--warnbg:#3A2A0E;--bad:#FF8F85;--badbg:#401A17;--screen:#050B13;--scr2:#0F1D2D}}
+:root[data-theme="dark"]{--bg:#08111C;--surface:#0F1D2D;--ink:#EAF2F8;--mute:#93A5B8;--line:#22344A;--acc:#2DD4B7;--accbg:#0F3A35;--warn:#F5B454;--warnbg:#3A2A0E;--bad:#FF8F85;--badbg:#401A17;--screen:#050B13;--scr2:#0F1D2D}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,Segoe UI,sans-serif;line-height:1.55}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;font-size:22px;display:flex;gap:10px;align-items:center}
+.logo i{width:26px;height:26px;border:3px solid var(--acc);border-radius:7px;position:relative;display:block}
+.logo i:after{content:"";position:absolute;left:-5px;right:-5px;top:9px;height:3px;background:var(--acc)}
+nav span{color:var(--mute);font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center;padding:24px 0 56px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--mute);max-width:46ch}
+.tag{display:inline-block;margin-top:20px;padding:8px 14px;border-radius:99px;background:var(--accbg);color:var(--acc);font-weight:600;font-size:14px}
+.kiosk{background:#1C2B3D;border-radius:26px;padding:14px;box-shadow:0 24px 60px rgba(8,17,28,.28)}
+.scr{background:var(--screen);color:var(--screenink);border-radius:16px;overflow:hidden;min-height:540px;display:flex;flex-direction:column}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--screenline);flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.c{border:1px solid var(--screenline);background:transparent;color:var(--screenink);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;min-height:40px}
+.c[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04251F}
+.c:focus-visible,.go:focus-visible,select:focus-visible{outline:3px solid #F5B454;outline-offset:2px}
+.body{padding:16px;display:grid;gap:14px;flex:1}
+.shelf{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.p{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:12px;border:1px solid var(--screenline);background:var(--scr2);color:var(--screenink);min-width:78px;font-size:12px}
+.p b{font-size:26px;line-height:1.1}.p[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.card{display:grid;grid-template-columns:120px 1fr;gap:16px}
+.pic{background:var(--scr2);border-radius:14px;display:grid;place-items:center;font-size:64px;aspect-ratio:1;position:relative;overflow:hidden}
+.pic:after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--acc);box-shadow:0 0 14px var(--acc);animation:sc 2.4s ease-in-out infinite}
+@keyframes sc{0%,100%{top:8%}50%{top:90%}}
+@media (prefers-reduced-motion:reduce){.pic:after{animation:none;top:50%}}
+.card h3{margin:0 0 8px;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.f{background:var(--scr2);border-radius:10px;padding:8px 10px}
+.f small{display:block;color:#93A5B8;font-size:12px}.f b{font-size:16px}
+.big{grid-column:1/-1}
+.b{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;margin-left:6px}
+.ok{background:var(--accbg);color:var(--acc)}.wn{background:var(--warnbg);color:var(--warn)}.no{background:var(--badbg);color:var(--bad)}
+.tools{display:grid;gap:10px;border-top:1px solid var(--screenline);padding-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row label{font-size:13px;color:#93A5B8;margin-right:4px}
+select{background:var(--scr2);color:var(--screenink);border:1px solid var(--screenline);border-radius:10px;padding:9px;font:inherit;font-size:14px;min-height:40px}
+.go{background:var(--acc);color:#04251F;border:0;border-radius:10px;padding:10px 14px;font-weight:800;min-height:40px}
+.ai{background:var(--scr2);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;font-size:15px;min-height:48px}
+section{padding:44px 0}
+h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 28px}
+.aud{display:grid;gap:0;border-top:1px solid var(--line)}
+.aud div{display:grid;grid-template-columns:240px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.aud h3{margin:0;font-size:22px}.aud p{margin:0;color:var(--mute)}.aud b{color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute)}th:nth-child(2),td:nth-child(2){background:var(--accbg)}
+tr:last-child td{border-bottom:0}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-top:12px;border-top:3px solid var(--acc)}
+.steps li:before{content:counter(s);font-weight:800;color:var(--acc);display:block;font-size:20px}
+.steps b{display:block}.steps span{color:var(--mute);font-size:14px}
+footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.aud div{grid-template-columns:1fr;gap:6px}.steps{grid-template-columns:1fr 1fr}.card{grid-template-columns:84px 1fr}.pic{font-size:44px}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><div class="logo"><i></i>Scan AI</div><span>Komanda: İnnova · Hakaton: Biznes sistemlərinin avtomatlaşdırılması</span></nav>
+
+<header class="hero">
+<div>
+<h1>Məhsulu tut, Scan AI sənə hər şeyi desin.</h1>
+<p class="lead">Mağazadakı sensor ekran məhsulu tanıyır, tərkibini, tarixini və mənşəyini böyük hərflərlə göstərir və səsli köməkçi ilə suallara cavab verir.</p>
+<span class="tag">Sağdakı ekranı özünüz yoxlayın</span>
+</div>
+
+<div class="kiosk" aria-label="Scan AI sensor ekran demosu"><div class="scr">
+<div class="bar">
+<div class="chips" id="langs" role="group" aria-label="Dil">
+<button class="c" data-l="az" aria-pressed="true">AZ</button><button class="c" data-l="en" aria-pressed="false">EN</button><button class="c" data-l="ru" aria-pressed="false">RU</button>
+</div>
+<div class="chips"><button class="c" id="big" aria-pressed="false">Böyük yazı</button><button class="c" id="say">Səslə oxu</button></div>
+</div>
+<div class="body">
+<div class="shelf" id="shelf"></div>
+<div class="card"><div class="pic" id="pic"></div><div><h3 id="nm"></h3><div class="grid" id="info"></div></div></div>
+<div class="tools">
+<div class="row"><label id="lAl" for="al"></label><select id="al"></select><span id="alr"></span></div>
+<div class="row"><label id="lCm" for="cmp"></label><select id="cmp"></select><button class="go" id="cb"></button></div>
+<div class="ai" id="ai" role="status" aria-live="polite"></div>
+</div>
+</div>
+</div></div>
+</header>
+
+<section>
+<h2>Kimə xitab edir</h2>
+<p class="sub">Eyni ekran üç fərqli ehtiyacı bir yerdə həll edir.</p>
+<div class="aud">
+<div><h3>Yaşlı insanlar</h3><p>Gözü zəif olanlar kiçik yazını oxuya bilmir. Ekran tərkibi, <b>bitmə tarixini</b> və <b>istehsal yerini</b> iri şriftlə göstərir. Məsələn, xanım hansı dönər alacağını bilmir, ekran bitmə tarixlərini yan-yana göstərir. Alkoqollu içkilərin istehsal yerini soruşan müştəri cavabı birbaşa ekranda görür, işçini çağırmağa ehtiyac qalmır.</p></div>
+<div><h3>Allergiyası olanlar</h3><p>Müştəri məsələn süd allergiyasını seçir və ya AI ilə danışır. Scan AI tərkibi yoxlayır, <b>allergen varsa xəbərdarlıq edir</b> və mağazada olan təhlükəsiz başqa məhsulu təklif edir.</p></div>
+<div><h3>Gənclər və dietada olanlar</h3><p>Məhsulun <b>kalorisi</b> və şəkər miqdarı dərhal görünür. İki məhsul arasında seçim edəndə AI hansının daha yaxşı olduğunu deyir.</p></div>
+<div><h3>Xarici müştərilər</h3><p>Turistlər üçün bütün məlumat öz dillərinə tərcümə olunur. Yuxarıdakı demoda dili dəyişin.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Necə işləyir</h2>
+<p class="sub">Müştəri üçün hər şey dörd addımdır.</p>
+<ol class="steps">
+<li><b>Məhsulu tut</b><span>Kamera barkodu və qabı tanıyır.</span></li>
+<li><b>Məlumatı gör</b><span>Şəkil, çəki, kalori, tarixlər, tərkib, mənşə.</span></li>
+<li><b>AI ilə danış</b><span>Allergiya, müqayisə, tərcümə.</span></li>
+<li><b>Alternativi seç</b><span>Uyğun deyilsə rəfdəki başqa məhsul təklif olunur.</span></li>
+</ol>
+</section>
+
+<section>
+<h2>Rəqib tətbiqlərlə müqayisə</h2>
+<p class="sub">Mövcud məhsul skanerləri əsasən telefon tətbiqidir. Biz isə mağazanın özündə, hər müştəri üçün hazır ekrandır.</p>
+<div class="tw"><table>
+<tr><th>Xüsusiyyət</th><th>Scan AI</th><th>Yuka</th><th>Open Food Facts</th><th>Fooducate</th></tr>
+<tr><td>Harada işləyir</td><td>Mağazada sensor ekran</td><td>Telefon</td><td>Telefon və veb</td><td>Telefon</td></tr>
+<tr><td>Yükləmək lazımdır</td><td>Xeyr</td><td>Bəli</td><td>Bəli</td><td>Bəli</td></tr>
+<tr><td>Yaşlılar üçün iri yazı</td><td>Bəli</td><td>Məhdud</td><td>Məhdud</td><td>Məhdud</td></tr>
+<tr><td>Səsli AI ilə söhbət</td><td>Bəli</td><td>Yoxdur</td><td>Yoxdur</td><td>Yoxdur</td></tr>
+<tr><td>Mağazada olan alternativ təklifi</td><td>Bəli, rəf məlumatı ilə</td><td>Ümumi məsləhət</td><td>Yoxdur</td><td>Ümumi məsləhət</td></tr>
+<tr><td>Allergiya yoxlaması</td><td>Bəli</td><td>Qismən</td><td>Qismən</td><td>Qismən</td></tr>
+<tr><td>İki məhsulun müqayisəsi</td><td>AI izahı ilə</td><td>Bəli</td><td>Məhdud</td><td>Bəli</td></tr>
+</table></div>
+<p class="note">Rəqib sütunları ümumi təsvirdir, hakaton təqdimatından əvvəl hər tətbiqin cari imkanlarını yoxlayın.</p>
+</section>
+
+<footer>Scan AI · Komanda İnnova · Demo məlumatları uydurmadır.</footer>
+</div>
+
+<script>
+const T={
+az:{w:"Çəki",k:"Kalori (100 q/ml)",pd:"İstehsal tarixi",ed:"Bitmə tarixi",ing:"Tərkib",or:"İstehsal yeri",al:"Allergiyam:",none:"Yoxdur",cm:"Müqayisə et:",cb:"Müqayisə",left:d=>d+" gün qalıb",exp:"Vaxtı bitib",safe:"Sizin üçün uyğundur",bad:a=>"Diqqət, tərkibdə "+a+" var",alt:n=>"Əvəzinə rəfdə olan "+n+" məhsulunu təklif edirəm.",noalt:"Bu kateqoriyada uyğun məhsul tapılmadı.",hi:"Salam, mən Scan AI. Məhsulu seçin və ya sual verin.",win:(a,b,w)=>a+" və "+b+" müqayisəsində "+w+" daha yaxşıdır, çünki kalorisi və şəkəri azdır.",tie:"Hər ikisi oxşardır.",nodate:"Uzunmüddətli"},
+en:{w:"Weight",k:"Calories (100 g/ml)",pd:"Produced",ed:"Expires",ing:"Ingredients",or:"Made in",al:"My allergy:",none:"None",cm:"Compare with:",cb:"Compare",left:d=>d+" days left",exp:"Expired",safe:"Safe for you",bad:a=>"Warning: contains "+a,alt:n=>"I suggest "+n+" from this store instead.",noalt:"No suitable product found in this category.",hi:"Hi, I am Scan AI. Pick a product or ask me a question.",win:(a,b,w)=>"Comparing "+a+" and "+b+", "+w+" is the better choice because it has fewer calories and less sugar.",tie:"Both are similar.",nodate:"Long shelf life"},
+ru:{w:"Вес",k:"Калории (100 г/мл)",pd:"Произведено",ed:"Годен до",ing:"Состав",or:"Страна",al:"Моя аллергия:",none:"Нет",cm:"Сравнить с:",cb:"Сравнить",left:d=>"Осталось "+d+" дн.",exp:"Срок истёк",safe:"Вам подходит",bad:a=>"Внимание: содержит "+a,alt:n=>"Предлагаю вместо этого "+n+" из нашего магазина.",noalt:"В этой категории ничего не нашлось.",hi:"Здравствуйте, я Scan AI. Выберите товар или задайте вопрос.",win:(a,b,w)=>"Из "+a+" и "+b+" лучше "+w+": меньше калорий и сахара.",tie:"Оба похожи.",nodate:"Долгий срок"}};
+const A={az:{süd:"süd",şəkər:"şəkər",un:"buğda unu",kakao:"kakao",fındıq:"fındıq",badam:"badam",su:"su",üzüm:"üzüm",düyü:"düyü"},
+en:{süd:"milk",şəkər:"sugar",un:"wheat flour",kakao:"cocoa",fındıq:"hazelnut",badam:"almond",su:"water",üzüm:"grapes",düyü:"rice"},
+ru:{süd:"молоко",şəkər:"сахар",un:"пшеничная мука",kakao:"какао",fındıq:"фундук",badam:"миндаль",su:"вода",üzüm:"виноград",düyü:"рис"}};
+const P=[
+{id:1,e:"🥛",n:{az:"Süd 3,2%",en:"Milk 3.2%",ru:"Молоко 3,2%"},cat:"d",w:"1 L",k:60,s:5,pd:"2026-12-10",ed:"2026-12-24",i:["süd"],a:["süd"],o:{az:"Azərbaycan",en:"Azerbaijan",ru:"Азербайджан"}},
+{id:2,e:"🌰",n:{az:"Badam südü",en:"Almond milk",ru:"Миндальное молоко"},cat:"d",w:"1 L",k:24,s:2,pd:"2026-11-20",ed:"2027-03-10",i:["su","badam"],a:["badam"],o:{az:"İspaniya",en:"Spain",ru:"Испания"}},
+{id:3,e:"🍫",n:{az:"Şokoladlı vafli",en:"Chocolate wafer",ru:"Вафли с шоколадом"},cat:"s",w:"45 q",k:520,s:38,pd:"2026-10-05",ed:"2027-06-01",i:["şəkər","un","kakao","süd","fındıq"],a:["süd","fındıq","qlüten"],o:{az:"Türkiyə",en:"Turkey",ru:"Турция"}},
+{id:4,e:"🍚",n:{az:"Düyü çubuqları",en:"Rice crisps",ru:"Рисовые хрустики"},cat:"s",w:"60 q",k:380,s:6,pd:"2026-09-12",ed:"2027-05-20",i:["düyü","şəkər"],a:[],o:{az:"Azərbaycan",en:"Azerbaijan",ru:"Азербайджан"}},
+{id:5,e:"🍷",n:{az:"Qırmızı şərab 12%",en:"Red wine 12%",ru:"Красное вино 12%"},cat:"w",w:"0,75 L",k:83,s:1,pd:"2024-09-01",ed:"",i:["üzüm"],a:[],o:{az:"Gürcüstan",en:"Georgia",ru:"Грузия"}}];
+const AL={az:{süd:"Süd",fındıq:"Fındıq",qlüten:"Qlüten",badam:"Badam"},en:{süd:"Milk",fındıq:"Hazelnut",qlüten:"Gluten",badam:"Almond"},ru:{süd:"Молоко",fındıq:"Фундук",qlüten:"Глютен",badam:"Миндаль"}};
+let L="az",cur=P[0],alg="",big=false;
+const $=id=>document.getElementById(id),t=()=>T[L];
+const fmt=d=>d?d.split("-").reverse().join("."):"—";
+function days(d){return Math.ceil((new Date(d)-new Date())/864e5)}
+function status(p){const x=t();if(!p.ed)return'<span class="b ok">'+x.nodate+'</span>';const d=days(p.ed);return d<0?'<span class="b no">'+x.exp+'</span>':'<span class="b '+(d<10?"wn":"ok")+'">'+x.left(d)+'</span>'}
+function say(m){$("ai").textContent=m}
+function render(){const x=t(),p=cur;
+$("shelf").innerHTML=P.map(q=>'<button class="p" aria-pressed="'+(q.id==p.id)+'" data-id="'+q.id+'"><b>'+q.e+'</b>'+q.n[L]+'</button>').join("");
+$("pic").textContent=p.e;$("nm").textContent=p.n[L];
+const f=(l,v,c)=>'<div class="f '+(c||"")+'"><small>'+l+'</small><b>'+v+'</b></div>';
+$("info").innerHTML=f(x.w,p.w)+f(x.k,p.k+" kcal")+f(x.pd,fmt(p.pd))+f(x.ed,(p.ed?fmt(p.ed):"—")+status(p))+f(x.or,p.o[L],"big")+f(x.ing,p.i.map(k=>A[L][k]).join(", "),"big");
+$("lAl").textContent=x.al;$("lCm").textContent=x.cm;$("cb").textContent=x.cb;
+$("al").innerHTML='<option value="">'+x.none+'</option>'+Object.keys(AL[L]).map(k=>'<option value="'+k+'"'+(k==alg?" selected":"")+'>'+AL[L][k]+'</option>').join("");
+$("cmp").innerHTML=P.filter(q=>q.id!=p.id).map(q=>'<option value="'+q.id+'">'+q.n[L]+'</option>').join("");
+check();document.documentElement.style.fontSize=big?"20px":"";}
+function check(){const x=t(),p=cur;
+if(!alg){$("alr").innerHTML="";say(x.hi);return}
+if(p.a.includes(alg)){const alt=P.find(q=>q.cat==p.cat&&!q.a.includes(alg)&&q.id!=p.id);
+$("alr").innerHTML='<span class="b no">'+x.bad(AL[L][alg])+'</span>';say(x.bad(AL[L][alg])+". "+(alt?x.alt(alt.n[L]):x.noalt))}
+else{$("alr").innerHTML='<span class="b ok">'+x.safe+'</span>';say(x.safe+".")}}
+$("shelf").onclick=e=>{const b=e.target.closest("[data-id]");if(!b)return;cur=P.find(q=>q.id==b.dataset.id);render()};
+$("al").onchange=e=>{alg=e.target.value;check()};
+$("langs").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;L=b.dataset.l;document.querySelectorAll("#langs .c").forEach(c=>c.setAttribute("aria-pressed",c==b));render()};
+$("big").onclick=e=>{big=!big;e.target.setAttribute("aria-pressed",big);render()};
+$("cb").onclick=()=>{const o=P.find(q=>q.id==$("cmp").value),x=t();
+const sc=q=>q.k/100+q.s;const a=sc(cur),b=sc(o);
+say(Math.abs(a-b)<.5?x.tie:x.win(cur.n[L],o.n[L],(a<b?cur:o).n[L]))};
+$("say").onclick=()=>{try{const u=new SpeechSynthesisUtterance($("ai").textContent+" "+cur.n[L]+". "+cur.k+" kcal.");u.lang={az:"az-AZ",en:"en-US",ru:"ru-RU"}[L];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+render();
+</script>
+</body>
+</html>
